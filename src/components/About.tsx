@@ -128,7 +128,7 @@ const contactLinks: ContactLink[] = [
     href: "https://www.linkedin.com/in/sandile-mathenjwa-869140144/",
     icon: Linkedin,
     external: true,
-    ariaLabel: "LinkedIn Profile (opens in a new tab)",
+    ariaLabel: "LinkedIn, view my profile (opens in a new tab)",
   },
   {
     label: "GitHub",
@@ -136,7 +136,7 @@ const contactLinks: ContactLink[] = [
     href: "https://github.com/Sandilem7789",
     icon: Github,
     external: true,
-    ariaLabel: "GitHub Profile (opens in a new tab)",
+    ariaLabel: "GitHub, Sandilem7789 (opens in a new tab)",
   },
 ];
 
@@ -265,7 +265,7 @@ const About = () => {
               </p>
               <Link
                 to="/projects"
-                className="inline-flex items-center gap-2 text-sm sm:text-base font-semibold text-primary hover:underline"
+                className="inline-flex items-center gap-2 min-h-[44px] py-2 text-sm sm:text-base font-semibold text-primary hover:underline"
               >
                 See it on my projects page
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
