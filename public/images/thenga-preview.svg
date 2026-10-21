@@ -1,23 +1,76 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750">
-  <rect width="1200" height="750" fill="#00A896"/>
-  <g transform="translate(150 215) scale(0.62)">
-    <polygon points="256,116 75,226 256,226" fill="#F5B800"/>
-    <polygon points="256,116 437,226 256,226" fill="#E91E8C"/>
-    <circle cx="108" cy="226" r="16" fill="#2DB344"/>
-    <circle cx="167" cy="226" r="16" fill="#F06820"/>
-    <circle cx="226" cy="226" r="16" fill="#2DB344"/>
-    <circle cx="286" cy="226" r="16" fill="#F06820"/>
-    <circle cx="345" cy="226" r="16" fill="#2DB344"/>
-    <circle cx="404" cy="226" r="16" fill="#F06820"/>
-    <rect x="92" y="238" width="328" height="160" rx="16" fill="#FFFFFF"/>
-    <rect x="92" y="238" width="328" height="26" rx="13" fill="#F5F0E8"/>
-    <circle cx="176" cy="332" r="22" fill="#2DB344"/>
-    <circle cx="256" cy="326" r="26" fill="#F06820"/>
-    <circle cx="336" cy="332" r="22" fill="#E53935"/>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00B3A0"/>
+      <stop offset="1" stop-color="#007F72"/>
+    </linearGradient>
+    <!-- beadwork band -->
+    <pattern id="beads" width="250" height="50" patternUnits="userSpaceOnUse">
+      <polygon points="0,50 25,0 50,50" fill="#F5B800"/>
+      <polygon points="50,50 75,0 100,50" fill="#E91E8C"/>
+      <polygon points="100,50 125,0 150,50" fill="#2DB344"/>
+      <polygon points="150,50 175,0 200,50" fill="#F06820"/>
+      <polygon points="200,50 225,0 250,50" fill="#8B2FC9"/>
+      <polygon points="25,0 50,50 75,0" fill="#FFFBF0"/>
+      <polygon points="75,0 100,50 125,0" fill="#FFFBF0"/>
+      <polygon points="125,0 150,50 175,0" fill="#FFFBF0"/>
+      <polygon points="175,0 200,50 225,0" fill="#FFFBF0"/>
+      <polygon points="225,0 250,50 275,0" fill="#FFFBF0"/>
+      <polygon points="-25,0 0,50 25,0" fill="#FFFBF0"/>
+    </pattern>
+    <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
+      <circle cx="18" cy="18" r="2" fill="#FFFFFF" opacity="0.12"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <rect width="1200" height="750" fill="url(#dots)"/>
+  <rect x="0" y="50" width="1200" height="50" fill="url(#beads)" transform="rotate(180 600 75)"/>
+  <rect x="0" y="650" width="1200" height="50" fill="url(#beads)"/>
+
+  <!-- mark -->
+  <g transform="translate(80 235)">
+    <rect x="0" y="0" width="240" height="240" rx="56" fill="#FFFFFF" opacity="0.14"/>
+    <polygon points="120,34 22,100 120,100" fill="#F5B800"/>
+    <polygon points="120,34 218,100 120,100" fill="#E91E8C"/>
+    <path d="M22 100 A16.33 16.33 0 0 0 54.67 100 Z" fill="#2DB344"/>
+    <path d="M54.67 100 A16.33 16.33 0 0 0 87.33 100 Z" fill="#F06820"/>
+    <path d="M87.33 100 A16.33 16.33 0 0 0 120 100 Z" fill="#2DB344"/>
+    <path d="M120 100 A16.33 16.33 0 0 0 152.67 100 Z" fill="#F06820"/>
+    <path d="M152.67 100 A16.33 16.33 0 0 0 185.33 100 Z" fill="#2DB344"/>
+    <path d="M185.33 100 A16.33 16.33 0 0 0 218 100 Z" fill="#F06820"/>
+    <rect x="40" y="124" width="160" height="84" rx="14" fill="#FFFFFF"/>
+    <rect x="40" y="124" width="160" height="16" rx="8" fill="#F5F0E8"/>
+    <circle cx="84" cy="172" r="14" fill="#2DB344"/>
+    <circle cx="120" cy="168" r="17" fill="#F06820"/>
+    <circle cx="156" cy="172" r="14" fill="#E53935"/>
   </g>
-  <g font-family="Segoe UI, Helvetica, Arial, sans-serif" fill="#FFFFFF">
-    <text x="510" y="355" font-size="108" font-weight="700">thenga</text>
-    <text x="514" y="415" font-size="34" opacity="0.92">Marketplace &amp; business tools for</text>
-    <text x="514" y="458" font-size="34" opacity="0.92">rural hustlers in KwaZulu-Natal</text>
+
+  <!-- wordmark -->
+  <g font-family="Poppins, 'Segoe UI', Helvetica, Arial, sans-serif" fill="#FFFFFF">
+    <text x="350" y="380" font-size="96" font-weight="800" letter-spacing="-2">thenga<tspan fill="#F5B800" font-size="54" font-weight="700" letter-spacing="0">.com</tspan></text>
+    <text x="354" y="440" font-size="36" font-weight="600" opacity="0.95">Sell · Track · Deliver</text>
+  </g>
+
+  <!-- phone mock -->
+  <g transform="translate(25 0) rotate(8 1010 380)">
+    <rect x="905" y="150" width="210" height="420" rx="32" fill="#0F3B37"/>
+    <rect x="917" y="166" width="186" height="388" rx="22" fill="#FFFBF0"/>
+    <rect x="917" y="166" width="186" height="58" rx="22" fill="#F5B800"/>
+    <rect x="917" y="200" width="186" height="24" fill="#F5B800"/>
+    <rect x="933" y="186" width="70" height="12" rx="6" fill="#0F3B37" opacity="0.8"/>
+    <rect x="931" y="240" width="76" height="62" rx="12" fill="#FFFFFF" stroke="#E7E1D4"/>
+    <rect x="1013" y="240" width="76" height="62" rx="12" fill="#FFFFFF" stroke="#E7E1D4"/>
+    <rect x="941" y="252" width="40" height="7" rx="3.5" fill="#B9B2A3"/>
+    <rect x="941" y="272" width="54" height="14" rx="7" fill="#2DB344"/>
+    <rect x="1023" y="252" width="40" height="7" rx="3.5" fill="#B9B2A3"/>
+    <rect x="1023" y="272" width="46" height="14" rx="7" fill="#E53935"/>
+    <rect x="931" y="314" width="158" height="96" rx="12" fill="#FFFFFF" stroke="#E7E1D4"/>
+    <polyline points="943,392 968,372 991,380 1016,350 1041,360 1077,330" fill="none" stroke="#00A896" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="931" y="422" width="158" height="44" rx="12" fill="#FFFFFF" stroke="#E7E1D4"/>
+    <circle cx="953" cy="444" r="10" fill="#F06820"/>
+    <rect x="971" y="438" width="80" height="12" rx="6" fill="#B9B2A3"/>
+    <rect x="931" y="476" width="158" height="44" rx="12" fill="#00A896"/>
+    <rect x="975" y="492" width="70" height="12" rx="6" fill="#FFFFFF"/>
   </g>
 </svg>

@@ -20,7 +20,7 @@ const About = () => {
   ];
 
   return (
-    <section id="about" className="py-16 sm:py-20 md:py-24 bg-gradient-to-b from-secondary/30 to-background">
+    <section id="about" className="py-16 sm:py-20 md:py-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
@@ -46,7 +46,7 @@ const About = () => {
             return (
               <div 
                 key={skill.title}
-                className={`bg-card rounded-xl p-6 sm:p-8 shadow-soft hover:shadow-strong transition-all duration-300 border border-border hover:border-primary/30 text-center group animate-fade-in-up stagger-${index + 1}`}
+                className={`bg-card/80 backdrop-blur-md rounded-xl p-6 sm:p-8 shadow-soft hover:shadow-strong transition-all duration-300 border border-border hover:border-primary/30 text-center group animate-fade-in-up stagger-${index + 1}`}
               >
                 <div className="inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 bg-primary/10 rounded-full mb-4 group-hover:bg-primary/20 transition-colors">
                   <Icon className="w-6 h-6 sm:w-8 sm:h-8 text-primary" />

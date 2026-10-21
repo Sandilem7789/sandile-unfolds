@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
-import backgroundImage from "@/assets/background.png";
-import { ChevronDown, Mic, Send } from "lucide-react";
+import { ArrowRight, ChevronDown, Mail, Mic, Send, Sparkles } from "lucide-react";
+import PageBackground from "./PageBackground";
 
 type Sender = "user" | "agent" | "system";
 
@@ -12,8 +12,6 @@ interface ChatMessage {
 }
 
 const Hero = () => {
-  const [imageLoaded, setImageLoaded] = useState(false);
-  const [videoLoaded, setVideoLoaded] = useState(false);
   const [chatActive, setChatActive] = useState(false);
   const [userQuery, setUserQuery] = useState("");
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -137,34 +135,14 @@ const Hero = () => {
 
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src={backgroundImage}
-          alt="Mountain landscape background"
-          onLoad={() => setImageLoaded(true)}
-          className={`w-full h-full object-cover transition-opacity duration-1500 ${
-            imageLoaded ? "opacity-100" : "opacity-0"
-          }`}
-        />
-        <video
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1500 ${
-            videoLoaded ? "opacity-100" : "opacity-0"
-          }`}
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster={backgroundImage}
-          onCanPlayThrough={() => setVideoLoaded(true)}
-        >
-          <source src="/background.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-b from-overlay/70 via-overlay/50 to-overlay/70"></div>
-      </div>
+      <PageBackground />
 
       {/* Content */}
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-12 flex-1 flex flex-col justify-center items-center">
+        <span className="inline-flex items-center gap-2 mb-5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/30 text-xs sm:text-sm font-medium text-white">
+          <span className="w-2 h-2 rounded-full bg-green-400"></span>
+          Available for remote work
+        </span>
         <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-4 sm:mb-6 animate-fade-in text-center">
           Sandile Mathenjwa
         </h1>
@@ -176,12 +154,28 @@ const Hero = () => {
         </p>
 
         {!chatActive ? (
-          <button
-            onClick={() => setChatActive(true)}
-            className="inline-flex items-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-accent hover:bg-accent/90 text-white font-semibold rounded-full transition-all hover:scale-105 shadow-strong animate-pulse-soft"
-          >
-            Talk to My AI Agent
-          </button>
+          <div className="flex flex-col items-center gap-5">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 w-full sm:w-auto">
+              <a
+                href="/projects"
+                className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-accent hover:bg-accent/90 text-white font-semibold rounded-full transition-all hover:scale-105 shadow-strong"
+              >
+                View My Work <ArrowRight className="w-5 h-5" />
+              </a>
+              <a
+                href="/contact"
+                className="inline-flex items-center justify-center gap-2 px-6 sm:px-8 py-3 sm:py-4 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/40 text-white font-semibold rounded-full transition-all hover:scale-105"
+              >
+                <Mail className="w-5 h-5" /> Get in Touch
+              </a>
+            </div>
+            <button
+              onClick={() => setChatActive(true)}
+              className="inline-flex items-center gap-1.5 text-sm text-white/80 hover:text-white underline-offset-4 hover:underline transition-colors"
+            >
+              <Sparkles className="w-4 h-4" /> or ask my AI agent about me
+            </button>
+          </div>
         ) : (
           <div className="flex flex-col w-full max-w-md gap-3">
             {/* Chat bubbles */}

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 240" role="img" aria-label="thenga.com">
+  <defs>
+    <g id="mark">
+      <rect x="0" y="0" width="240" height="240" rx="56" fill="#00A896"/>
+      <!-- roof -->
+      <polygon points="120,34 22,100 120,100" fill="#F5B800"/>
+      <polygon points="120,34 218,100 120,100" fill="#E91E8C"/>
+      <!-- scalloped awning -->
+      <path d="M22 100 A16.33 16.33 0 0 0 54.67 100 Z" fill="#2DB344"/>
+      <path d="M54.67 100 A16.33 16.33 0 0 0 87.33 100 Z" fill="#F06820"/>
+      <path d="M87.33 100 A16.33 16.33 0 0 0 120 100 Z" fill="#2DB344"/>
+      <path d="M120 100 A16.33 16.33 0 0 0 152.67 100 Z" fill="#F06820"/>
+      <path d="M152.67 100 A16.33 16.33 0 0 0 185.33 100 Z" fill="#2DB344"/>
+      <path d="M185.33 100 A16.33 16.33 0 0 0 218 100 Z" fill="#F06820"/>
+      <!-- stall -->
+      <rect x="40" y="124" width="160" height="84" rx="14" fill="#FFFFFF"/>
+      <rect x="40" y="124" width="160" height="16" rx="8" fill="#F5F0E8"/>
+      <circle cx="84" cy="172" r="14" fill="#2DB344"/>
+      <circle cx="120" cy="168" r="17" fill="#F06820"/>
+      <circle cx="156" cy="172" r="14" fill="#E53935"/>
+    </g>
+  </defs>
+  <use href="#mark"/>
+  <text x="280" y="158" font-family="Poppins, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="112" font-weight="800" letter-spacing="-3" fill="#0F3B37">thenga<tspan fill="#00A896" font-weight="700" font-size="64" letter-spacing="0">.com</tspan></text>
+</svg>

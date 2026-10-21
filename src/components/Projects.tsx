@@ -5,10 +5,11 @@ const Projects = () => {
     {
       title: "thenga (Hustle Economy)",
       description:
-        "A production marketplace and business-management platform for informal-economy hustlers in rural KwaZulu-Natal. Facilitators verify and onboard hustlers, who then track income, list products, sell in-store through a barcode point-of-sale, and fulfil marketplace orders dispatched to drivers on a live map. Role-based auth across five user types, PWA, and CI/CD to a VPS behind Traefik.",
+        "A marketplace and business-management platform for informal-economy hustlers in rural KwaZulu-Natal, currently in active development. Facilitators verify and onboard hustlers, who then track income, list products, sell in-store through a barcode point-of-sale, and fulfil marketplace orders dispatched to drivers on a live map. Role-based auth across five user types, PWA, and CI/CD to a VPS behind Traefik.",
       githubUrl: "https://github.com/Sandilem7789/hustle",
       liveUrl: "",
       image: "/images/thenga-preview.svg",
+      status: "In active development",
       tags: ["Java 21", "Spring Boot 3", "Angular 18", "PostgreSQL", "Docker", "GitHub Actions"],
     },
     {
@@ -33,7 +34,7 @@ const Projects = () => {
   ];
 
   return (
-    <section id="projects" className="py-16 sm:py-20 md:py-24 bg-background">
+    <section id="projects" className="py-16 sm:py-20 md:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 sm:mb-16">
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">

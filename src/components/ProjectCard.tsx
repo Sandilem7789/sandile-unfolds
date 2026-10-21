@@ -9,11 +9,12 @@ interface ProjectCardProps {
   liveUrl?: string;
   tags?: string[];
   note?: string;
+  status?: string;
 }
 
-const ProjectCard = ({ title, description, image, githubUrl, liveUrl, tags, note }: ProjectCardProps) => {
+const ProjectCard = ({ title, description, image, githubUrl, liveUrl, tags, note, status }: ProjectCardProps) => {
   return (
-    <div className="group bg-card rounded-xl shadow-soft hover:shadow-strong transition-all duration-300 overflow-hidden border border-border hover:border-primary/30">
+    <div className="group bg-card/85 backdrop-blur-md rounded-xl shadow-soft hover:shadow-strong transition-all duration-300 overflow-hidden border border-border hover:border-primary/30">
       {/* Project Image */}
       {image && (
         <div className="relative h-48 sm:h-56 overflow-hidden bg-muted">
@@ -23,6 +24,12 @@ const ProjectCard = ({ title, description, image, githubUrl, liveUrl, tags, note
             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-overlay/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+          {status && (
+            <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full bg-background/90 text-foreground shadow-soft">
+              <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+              {status}
+            </span>
+          )}
         </div>
       )}
       
