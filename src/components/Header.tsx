@@ -1,4 +1,4 @@
-import { Linkedin, Menu, X } from "lucide-react";
+import { Github, Linkedin, Menu, X } from "lucide-react";
 import { useState } from "react";
 import { useIsMobile } from "@/hooks/use-mobile";
 
@@ -74,6 +74,15 @@ const Header = () => {
                 aria-label="LinkedIn Profile"
               >
                 <Linkedin className="w-4 h-4 sm:w-5 sm:h-5" />
+              </a>
+              <a
+                href="https://github.com/Sandilem7789"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-foreground/70 hover:text-accent transition-colors"
+                aria-label="GitHub Profile"
+              >
+                <Github className="w-4 h-4 sm:w-5 sm:h-5" />
               </a>
               <a
                 href="https://www.tiktok.com/@mesh_audio_popeyesout"

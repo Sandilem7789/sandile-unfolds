@@ -7,9 +7,11 @@ interface ProjectCardProps {
   image?: string;
   githubUrl?: string;
   liveUrl?: string;
+  tags?: string[];
+  note?: string;
 }
 
-const ProjectCard = ({ title, description, image, githubUrl, liveUrl }: ProjectCardProps) => {
+const ProjectCard = ({ title, description, image, githubUrl, liveUrl, tags, note }: ProjectCardProps) => {
   return (
     <div className="group bg-card rounded-xl shadow-soft hover:shadow-strong transition-all duration-300 overflow-hidden border border-border hover:border-primary/30">
       {/* Project Image */}
@@ -29,10 +31,24 @@ const ProjectCard = ({ title, description, image, githubUrl, liveUrl }: ProjectC
         <h3 className="text-lg sm:text-xl font-bold text-card-foreground mb-2 group-hover:text-primary transition-colors">
           {title}
         </h3>
-        <p className="text-sm sm:text-base text-muted-foreground mb-4 sm:mb-6 line-clamp-3">
+        <p className="text-sm sm:text-base text-muted-foreground mb-4 line-clamp-4">
           {description}
         </p>
-        
+
+        {/* Tech Stack */}
+        {tags && tags.length > 0 && (
+          <ul className="flex flex-wrap gap-1.5 mb-4 sm:mb-6">
+            {tags.map((tag) => (
+              <li
+                key={tag}
+                className="text-xs font-medium px-2 py-0.5 rounded-full bg-muted text-muted-foreground border border-border"
+              >
+                {tag}
+              </li>
+            ))}
+          </ul>
+        )}
+
         {/* Action Buttons */}
         <div className="flex flex-wrap gap-2 sm:gap-3">
           {githubUrl && (
@@ -61,6 +77,9 @@ const ProjectCard = ({ title, description, image, githubUrl, liveUrl }: ProjectC
             </Button>
           )}
         </div>
+        {note && (
+          <p className="mt-3 text-xs text-muted-foreground">{note}</p>
+        )}
       </div>
     </div>
   );

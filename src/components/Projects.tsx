@@ -2,30 +2,33 @@ import ProjectCard from "./ProjectCard";
 
 const Projects = () => {
   const projects = [
-    
-     {
-      title: "GardenLink",
-      description:
-        "GardenLink was developed during the #FNBAppOfTheYear Hackathon as a climate resilience solution. It is a soulful, mobile-first platform that connects local vendors with nearby gardens to source fresh produce. Designed with intentional UX and scalable architecture, it empowers rural commerce through proximity-based ordering and immersive design.",
-      githubUrl: "https://github.com/Sandilem7789/FNBAOTYHackathon",
-      liveUrl: "",
-      image: "/images/gardenlink-preview.png", // replace with actual image path
-    },
     {
-      title: "sandile-unfolds",
+      title: "thenga (Hustle Economy)",
       description:
-        "A portfolio website with an embedded AI agent and automation integrations. Showcases web projects, collects visitor analytics via n8n workflows, and includes a recruiter-focused chatbot. Future plans expand into a SaaS for graduate networking.",
-      githubUrl: "https://github.com/Sandilem7789/sandile-unfolds",
-      liveUrl: "https://mathenjwasandile.netlify.app", // replace with your live portfolio URL
-      image: "/images/sandile-unfolds-preview.png", // replace with actual screenshot of your portfolio
+        "A production marketplace and business-management platform for informal-economy hustlers in rural KwaZulu-Natal. Facilitators verify and onboard hustlers, who then track income, list products, sell in-store through a barcode point-of-sale, and fulfil marketplace orders dispatched to drivers on a live map. Role-based auth across five user types, PWA, and CI/CD to a VPS behind Traefik.",
+      githubUrl: "https://github.com/Sandilem7789/hustle",
+      liveUrl: "",
+      image: "/images/thenga-preview.svg",
+      tags: ["Java 21", "Spring Boot 3", "Angular 18", "PostgreSQL", "Docker", "GitHub Actions"],
     },
     {
       title: "Furniverse",
       description:
-        "An e-commerce platform for furniture sales, featuring product browsing, shopping cart functionality, and secure checkout. Built with modern web technologies for a seamless shopping experience.",
+        "A mobile-first furniture e-commerce platform built for a client. Product catalogue with categories, authentication with protected routes, cart and checkout flows, and PayFast payment integration, backed by a Django REST API.",
       githubUrl: "https://github.com/Sandilem7789/furniverse-soul-cyber",
       liveUrl: "https://furniverse-soul-cyber.onrender.com",
-      image: "/images/furniverse-preview.png", // replace with actual image path
+      image: "/images/furniverse-preview.png",
+      tags: ["React", "TypeScript", "Django REST", "PostgreSQL", "PayFast"],
+      note: "Hosted on a free tier, so the live site can take ~30 seconds to wake up.",
+    },
+    {
+      title: "GardenLink",
+      description:
+        "Built solo during the #FNBAppOfTheYear Hackathon as a climate resilience solution. A mobile-first platform connecting local vendors with nearby gardens to source fresh produce, with proximity-based ordering to support rural commerce.",
+      githubUrl: "https://github.com/Sandilem7789/FNBAOTYHackathon",
+      liveUrl: "",
+      image: "/images/gardenlink-preview.png",
+      tags: ["Django", "Django REST", "Mobile-first"],
     },
   ];
 

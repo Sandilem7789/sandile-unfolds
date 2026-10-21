@@ -10,7 +10,7 @@ const Contact = () => {
             Let's Connect
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
-            Have a project in mind or want to collaborate? I'd love to hear from you. 
+            Available now for remote full stack roles and contract work.
             Reach out via email or WhatsApp.
           </p>
         </div>
@@ -21,7 +21,7 @@ const Contact = () => {
             asChild
             className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground shadow-soft hover:shadow-strong transition-all hover:scale-105"
           >
-            <a href="mailto:sandile@example.com" className="flex items-center gap-2">
+            <a href="mailto:sandilem7789@gmail.com" className="flex items-center gap-2">
               <Mail className="w-5 h-5" />
               <span className="text-base sm:text-lg">Email Me</span>
             </a>
