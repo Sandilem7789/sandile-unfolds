@@ -16,7 +16,7 @@ type ExperienceEntry = {
   company: string;
   role?: string | null;
   context?: string;
-  dates: string;
+  current?: boolean;
   points?: string[];
 };
 
@@ -45,18 +45,12 @@ const experience: ExperienceEntry[] = [
   {
     company: "Alinta",
     role: null, // TODO(Sandile): add Alinta role title
-    dates: "February 2026 to September 2026",
-  },
-  {
-    company: "Wild Impact",
-    role: null, // TODO(Sandile): add Wild Impact 2026 role title
-    dates: "May 2026 to September 2026",
+    current: true,
   },
   {
     company: "Wild Impact",
     role: "Facilitator",
     context: "Hustle Economy programme, rural Maputaland",
-    dates: "2022 to 2024",
     points: [
       "Ran 10 week capacity building workshops in financial literacy and business skills for groups of about 30 micro-entrepreneurs.",
       "Tracked their progress and access to funding.",
@@ -65,13 +59,11 @@ const experience: ExperienceEntry[] = [
   {
     company: "Khonology",
     role: "KYC Analyst Trainee",
-    dates: "2017",
     points: ["AML, CDD and FATCA."],
   },
   {
     company: "KZN Department of Education",
     role: "Examination Assistant",
-    dates: "2014 to 2015",
   },
 ];
 
@@ -169,12 +161,11 @@ const About = () => {
             <p className="text-base sm:text-lg text-foreground mb-6 leading-relaxed">
               I'm a full stack developer based in Mkhuze, KwaZulu-Natal, South Africa.
             </p>
-            <div className="inline-flex flex-col sm:flex-row items-center gap-2 sm:gap-3 bg-card/80 backdrop-blur-md rounded-xl sm:rounded-full px-5 py-3 shadow-soft border border-border text-sm sm:text-base">
+            <div className="inline-flex items-center bg-card/80 backdrop-blur-md rounded-xl sm:rounded-full px-5 py-3 shadow-soft border border-border text-sm sm:text-base">
               <span className="inline-flex items-center gap-2 font-semibold text-card-foreground">
                 <span className="w-2.5 h-2.5 rounded-full bg-primary shrink-0" aria-hidden="true" />
                 I'm available now for fully remote roles and contract work.
               </span>
-              <span className="text-muted-foreground">My recent contracts ended in September 2026.</span>
             </div>
           </div>
         </div>
@@ -189,14 +180,14 @@ const About = () => {
                 const hasPoints = Boolean(entry.points && entry.points.length > 0);
                 return (
                   <li
-                    key={`${entry.company}-${entry.dates}`}
+                    key={entry.company}
                     className={index > 0 ? "pt-6 border-t border-border" : undefined}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-4">
                       <h4 className="text-base sm:text-lg font-semibold text-card-foreground">
                         {hasRole ? entry.role : entry.company}
                       </h4>
-                      <p className="text-sm text-muted-foreground sm:whitespace-nowrap">{entry.dates}</p>
+                      {entry.current && <p className="text-sm font-medium text-primary">Current</p>}
                     </div>
                     {(hasRole || entry.context) && (
                       <p className="text-sm sm:text-base text-muted-foreground mt-1">
