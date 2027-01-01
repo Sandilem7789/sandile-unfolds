@@ -18,7 +18,7 @@ const Projects = () => {
         "A mobile-first furniture e-commerce platform built for a client. Product catalogue with categories, authentication with protected routes, cart and checkout flows, and PayFast payment integration, backed by a Django REST API.",
       githubUrl: "https://github.com/Sandilem7789/furniverse-soul-cyber",
       liveUrl: "https://furniverse-soul-cyber.onrender.com",
-      image: "/images/furniverse-preview.png",
+      image: "/images/furniverse-preview.webp",
       tags: ["React", "TypeScript", "Django REST", "PostgreSQL", "PayFast"],
       note: "Hosted on a free tier, so the live site can take ~30 seconds to wake up.",
     },
@@ -28,7 +28,7 @@ const Projects = () => {
         "Built solo during the #FNBAppOfTheYear Hackathon as a climate resilience solution. A mobile-first platform connecting local vendors with nearby gardens to source fresh produce, with proximity-based ordering to support rural commerce.",
       githubUrl: "https://github.com/Sandilem7789/FNBAOTYHackathon",
       liveUrl: "",
-      image: "/images/gardenlink-preview.png",
+      image: "/images/gardenlink-preview.webp",
       tags: ["Django", "Django REST", "Mobile-first"],
     },
   ];
