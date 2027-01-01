@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import { closeAgent } from "@/hooks/use-portfolio-agent";
 import { LIMIT_EVENT, watchAgentQuestions } from "@/lib/agent-limits";
 
 // Closes the AI agent and opens the Contact page once a visitor has used up their questions.
@@ -10,8 +11,7 @@ const AgentLimit = () => {
 
   useEffect(() => {
     const onLimit = () => {
-      // Removing the widget also ends the conversation
-      document.querySelector("elevenlabs-convai")?.remove();
+      closeAgent();
       navigate("/contact", { state: { fromAgent: true } });
       window.scrollTo(0, 0);
     };

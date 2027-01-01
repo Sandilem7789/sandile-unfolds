@@ -8,6 +8,7 @@ import AgentPage from "./pages/AgentPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
+import AgentBubble from "./components/AgentBubble";
 import AgentLimit from "./components/AgentLimit";
 import NotFound from "./pages/NotFound";
 
@@ -20,6 +21,7 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <AgentLimit />
+        <AgentBubble />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/agent" element={<AgentPage />} />

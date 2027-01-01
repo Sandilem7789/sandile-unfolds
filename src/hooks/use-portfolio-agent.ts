@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
 import { announceAgentLimit, isAgentLimitReached } from "@/lib/agent-limits";
 
 const WIDGET_TAG = "elevenlabs-convai";
@@ -33,38 +33,58 @@ const forgetMinimized = () => {
   }
 };
 
-export const usePortfolioAgent = () => {
-  const [status, setStatus] = useState<AgentStatus>("idle");
+// Shared by every button that opens the agent, so they all agree on whether it is open
+let status: AgentStatus = "idle";
+const listeners = new Set<() => void>();
 
-  const openAgent = async () => {
-    if (status === "loading") return;
-    if (isAgentLimitReached()) return announceAgentLimit();
-
-    // Already on the page: reopen it if the visitor collapsed or dismissed it
-    if (document.querySelector(WIDGET_TAG)) {
-      document.dispatchEvent(
-        new CustomEvent("elevenlabs-agent:expand", { detail: { action: "expand" } })
-      );
-      return;
-    }
-
-    setStatus("loading");
-    try {
-      await loadWidget();
-      forgetMinimized();
-      const widget = document.createElement(WIDGET_TAG);
-      widget.setAttribute("agent-id", AGENT_ID);
-      widget.setAttribute("variant", "full");
-      widget.setAttribute("placement", "bottom-right");
-      widget.setAttribute("default-expanded", "true");
-      widget.setAttribute("dismissible", "true");
-      document.body.appendChild(widget);
-      setStatus("ready");
-    } catch (error) {
-      console.error(error);
-      setStatus("error");
-    }
-  };
-
-  return { status, openAgent };
+const setStatus = (next: AgentStatus) => {
+  status = next;
+  listeners.forEach((notify) => notify());
 };
+
+const subscribe = (notify: () => void) => {
+  listeners.add(notify);
+  return () => {
+    listeners.delete(notify);
+  };
+};
+
+// Removing the widget also ends the conversation
+export const closeAgent = () => {
+  document.querySelector(WIDGET_TAG)?.remove();
+  setStatus("idle");
+};
+
+const openAgent = async () => {
+  if (status === "loading") return;
+  if (isAgentLimitReached()) return announceAgentLimit();
+
+  // Already on the page: reopen it if the visitor collapsed it
+  if (document.querySelector(WIDGET_TAG)) {
+    document.dispatchEvent(
+      new CustomEvent("elevenlabs-agent:expand", { detail: { action: "expand" } })
+    );
+    return;
+  }
+
+  setStatus("loading");
+  try {
+    await loadWidget();
+    forgetMinimized();
+    const widget = document.createElement(WIDGET_TAG);
+    widget.setAttribute("agent-id", AGENT_ID);
+    widget.setAttribute("variant", "full");
+    widget.setAttribute("placement", "bottom-right");
+    widget.setAttribute("default-expanded", "true");
+    document.body.appendChild(widget);
+    setStatus("ready");
+  } catch (error) {
+    console.error(error);
+    setStatus("error");
+  }
+};
+
+export const usePortfolioAgent = () => ({
+  status: useSyncExternalStore(subscribe, () => status),
+  openAgent,
+});

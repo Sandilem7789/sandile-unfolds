@@ -63,7 +63,7 @@ const Hero = () => {
       {/* Scroll Indicator */}
       <button
         onClick={scrollToNext}
-        className="relative z-10 mb-8 text-white/80 hover:text-white transition-colors animate-bounce cursor-pointer group"
+        className="relative z-10 mb-20 sm:mb-8 text-white/80 hover:text-white transition-colors animate-bounce cursor-pointer group"
         aria-label="Scroll to next section"
       >
         <ChevronDown className="w-8 h-8 sm:w-10 sm:h-10" />
