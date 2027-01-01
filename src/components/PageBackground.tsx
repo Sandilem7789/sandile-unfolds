@@ -1,5 +1,5 @@
 import { useState } from "react";
-import backgroundImage from "@/assets/background.png";
+import backgroundImage from "@/assets/background.webp";
 
 interface PageBackgroundProps {
   frosted?: boolean;
