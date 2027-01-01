@@ -1,7 +1,10 @@
 import { Mail, MessageCircle } from "lucide-react";
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
 const Contact = () => {
+  const fromAgent = useLocation().state?.fromAgent === true;
+
   return (
     <section id="contact" className="py-16 sm:py-20 md:py-24">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -10,6 +13,11 @@ const Contact = () => {
             Let's Connect
           </h2>
           <p className="text-base sm:text-lg text-muted-foreground max-w-2xl mx-auto">
+            {fromAgent && (
+              <span className="block mb-3 font-semibold text-foreground">
+                Thanks for chatting with my AI agent. I'd love to answer the rest myself.
+              </span>
+            )}
             Available now for remote full stack roles and contract work.
             Reach out via email or WhatsApp.
           </p>
@@ -34,7 +42,7 @@ const Contact = () => {
             className="w-full sm:w-auto border-accent text-accent hover:bg-accent hover:text-accent-foreground shadow-soft hover:shadow-strong transition-all hover:scale-105"
           >
             <a 
-              href="https://wa.me/27638364185" 
+              href="https://wa.me/27829347789" 
               target="_blank" 
               rel="noopener noreferrer"
               className="flex items-center gap-2"

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { announceAgentLimit, isAgentLimitReached } from "@/lib/agent-limits";
 
 const WIDGET_TAG = "elevenlabs-convai";
 const WIDGET_SRC = "https://unpkg.com/@elevenlabs/convai-widget-embed@0.35.0";
@@ -37,6 +38,7 @@ export const usePortfolioAgent = () => {
 
   const openAgent = async () => {
     if (status === "loading") return;
+    if (isAgentLimitReached()) return announceAgentLimit();
 
     // Already on the page: reopen it if the visitor collapsed or dismissed it
     if (document.querySelector(WIDGET_TAG)) {

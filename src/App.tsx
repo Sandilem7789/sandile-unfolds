@@ -8,6 +8,7 @@ import AgentPage from "./pages/AgentPage";
 import ProjectsPage from "./pages/ProjectsPage";
 import AboutPage from "./pages/AboutPage";
 import ContactPage from "./pages/ContactPage";
+import AgentLimit from "./components/AgentLimit";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -18,6 +19,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <AgentLimit />
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/agent" element={<AgentPage />} />
